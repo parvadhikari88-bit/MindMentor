@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{% block title %}MindMentor{% endblock %}</title>
+<meta name="description" content="MindMentor – Track daily goals, reflect on progress, and build better habits.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin">
+
+<style>
+
+*,
+*::before,
+*::after{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+background:#f6f8fb;
+color:#1f2937;
+line-height:1.6;
+}
+
+/* Page animation */
+.page-container{
+opacity:0;
+transform:translateY(6px);
+transition:opacity .35s ease, transform .35s ease;
+min-height:100vh;
+}
+
+.page-container.loaded{
+opacity:1;
+transform:translateY(0);
+}
+
+/* Layout */
+.app-layout{
+display:flex;
+min-height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+width:230px;
+background:#1f2937;
+color:white;
+padding:20px;
+
+display:flex;
+flex-direction:column;
+
+min-height:100vh;
+align-self:stretch;
+}
+
+.sidebar-header{
+font-size:20px;
+font-weight:600;
+margin-bottom:30px;
+}
+
+.sidebar-nav{
+display:flex;
+flex-direction:column;
+gap:10px;
+}
+
+.nav-item{
+display:flex;
+align-items:center;
+gap:10px;
+color:white;
+text-decoration:none;
+padding:10px;
+border-radius:6px;
+transition:background .2s;
+}
+
+.nav-item:hover{
+background:#374151;
+}
+
+.main-content{
+flex:1;
+padding:40px 30px;
+min-height:100vh;
+}
+
+/* Loading screen */
+
+.loader{
+position:fixed;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+background:linear-gradient(135deg,#667eea,#764ba2);
+z-index:9999;
+transition:opacity .4s ease;
+}
+
+.loader.hidden{
+opacity:0;
+pointer-events:none;
+}
+
+.spinner{
+width:48px;
+height:48px;
+border-radius:50%;
+border:4px solid rgba(255,255,255,.3);
+border-top:4px solid white;
+animation:spin 1s linear infinite;
+}
+
+@keyframes spin{
+to{transform:rotate(360deg);}
+}
+
+.loader-text{
+color:white;
+margin-top:12px;
+font-weight:500;
+letter-spacing:.5px;
+}
+
+</style>
+
+<link rel="preload"
+href="{{ url_for('static', filename='css/styles.css') }}"
+as="style">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/styles.css') }}">
+
+{% block head %}{% endblock %}
+
+</head>
+
+<body>
+
+<div id="loader" class="loader">
+<div class="spinner"></div>
+<div class="loader-text">Loading MindMentor...</div>
+</div>
+
+<div id="pageContainer" class="page-container">
+
+<div class="app-layout">
+
+<!-- Sidebar -->
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <h2>🧠 MindMentor</h2>
+    <button class="sidebar-close-btn" id="sidebarCloseBtn">✕</button>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <a href="/dashboard" class="nav-item active">
+      <span class="nav-icon">📊</span>
+      <span class="nav-text">Dashboard</span>
+    </a>
+
+    <a href="{{ url_for('checkin.show_checkin_form') }}" class="nav-item">
+      <span class="nav-icon">📝</span>
+      <span class="nav-text">Check-in</span>
+    </a>
+
+    <a href="/mood-tracker" class="nav-item">
+      <span class="nav-icon">🧠</span>
+      <span class="nav-text">Mood Tracker</span>
+    </a>
+
+    <a href="/chatbot/chat" class="nav-item chatbot-nav-item" id="chatbotNavItem">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-text">AI Assistant</span>
+      <span class="chatbot-badge">New!</span>
+    </a>
+
+    <a href="/help" class="nav-item">
+      <span class="nav-icon">🆘</span>
+      <span class="nav-text">Resources</span>
+    </a>
+
+    <div class="nav-item-group">
+      <a href="/profile" class="nav-item">
+        <span class="nav-icon">👤</span>
+        <span class="nav-text">Profile</span>
+        <span class="nav-arrow">▼</span>
+      </a>
+
+      <div class="nav-submenu">
+        <a href="/discover" class="nav-item nav-subitem">
+          <span class="nav-icon">🔍</span>
+          <span class="nav-text">Discover</span>
+        </a>
+
+        <a href="/friends" class="nav-item nav-subitem">
+          <span class="nav-icon">👥</span>
+          <span class="nav-text">Friends</span>
+        </a>
+
+        <a href="/privacy-settings" class="nav-item nav-subitem">
+          <span class="nav-icon">🔒</span>
+          <span class="nav-text">Privacy</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="nav-divider"></div>
+
+
+    <a href="/logout" class="nav-item logout">
+      <span class="nav-icon">🚪</span>
+      <span class="nav-text">Logout</span>
+    </a>
+  </nav>
+</aside>
+
+<!-- Page Content -->
+
+<main class="main-content">
+
+{% block content %}
+
+{% endblock %}
+
+</main>
+
+</div>
+
+</div>
+
+<script>
+
+window.addEventListener("load",function(){
+
+const loader=document.getElementById("loader");
+const page=document.getElementById("pageContainer");
+
+if(page){
+page.classList.add("loaded");
+}
+
+if(loader){
+loader.classList.add("hidden");
+
+setTimeout(()=>{
+loader.remove();
+},400);
+}
+
+});
+
+</script>
+
+</body>
+</html>

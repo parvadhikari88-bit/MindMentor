@@ -1,0 +1,361 @@
+{% extends "base.html" %}
+{% block title %}Recommended Books - MindMentor{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .books-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 48px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #1e293b;
+  }
+
+  .books-container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  h2 {
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  p.description {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  a.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  a.back-link:hover {
+    color: #10b981;
+    text-decoration: underline;
+  }
+
+  .books-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .book-card {
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(102, 126, 234, 0.07);
+    padding: 1.7rem 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(102, 126, 234, 0.18);
+  }
+
+  .book-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.4rem;
+  }
+  
+  .book-author {
+    font-style: italic;
+    color: #475569;
+    margin-bottom: 0.6rem;
+  }
+
+  .book-description {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+
+  .book-link {
+    color: #3b82f6;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    align-self: flex-start;
+    transition: gap 0.3s ease;
+  }
+
+  .book-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 650px) {
+    .books-container {
+      padding: 2rem 1.25rem;
+      border-radius: 20px;
+    }
+
+    h2 {
+      font-size: 2.1rem;
+    }
+
+    .book-card {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .book-title {
+      font-size: 1.15rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="books-page">
+  <div class="books-container">
+    <h2>📚 Recommended Books</h2>
+    <p class="description">
+      Explore a curated collection of empowering and insightful books to support your mental health journey, resilience, and personal growth.
+    </p>
+    <a href="/help" class="back-link">← Back to Help Home</a>
+    <div class="books-list">
+
+      <!-- Book Entries -->
+
+      <div class="book-card">
+        <div class="book-title">The Anxiety and Phobia Workbook</div>
+        <div class="book-author">by Edmund J. Bourne</div>
+        <div class="book-description">Comprehensive workbook with practical exercises designed to help understand and overcome anxiety and phobia.</div>
+        <a href="https://www.amazon.com/Anxiety-Phobia-Workbook-Edmund-Bourne/dp/1684034839" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Feeling Good: The New Mood Therapy</div>
+        <div class="book-author">by David D. Burns</div>
+        <div class="book-description">A seminal guide to cognitive behavioral therapy techniques for combating depression and improving mood.</div>
+        <a href="https://www.amazon.com/Feeling-Good-New-Mood-Therapy/dp/0380810336" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Power of Now</div>
+        <div class="book-author">by Eckhart Tolle</div>
+        <div class="book-description">An inspirational guide to living fully in the present moment using mindfulness and spiritual awareness.</div>
+        <a href="https://www.amazon.com/Power-Now-Guide-Spiritual-Enlightenment/dp/1577314808" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Lost Connections</div>
+        <div class="book-author">by Johann Hari</div>
+        <div class="book-description">Explores root causes of depression and anxiety, focusing on social and environmental factors influencing mental health.</div>
+        <a href="https://www.amazon.com/Lost-Connections-Uncovering-Real-Causes-Depression/dp/163286830X" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Radical Acceptance</div>
+        <div class="book-author">by Tara Brach</div>
+        <div class="book-description">Tools for healing shame and embracing self-compassion through mindfulness and spiritual practice.</div>
+        <a href="https://www.amazon.com/Radical-Acceptance-Embracing-Yourself-You/dp/0553800991" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Burnout: The Secret to Unlocking the Stress Cycle</div>
+        <div class="book-author">by Emily Nagoski & Amelia Nagoski</div>
+        <div class="book-description">Science-based insights on stress, burnout, and how to restore your emotional and physical energy.</div>
+        <a href="https://www.amazon.com/Burnout-Secret-Unlocking-Stress-Cycle/dp/1982131467" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Happiness Trap</div>
+        <div class="book-author">by Russ Harris</div>
+        <div class="book-description">A practical acceptance and commitment therapy (ACT) guide to managing negative thoughts and emotions.</div>
+        <a href="https://www.amazon.com/Happiness-Trap-Stop-Struggling-Start/dp/1857885944" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Daring Greatly</div>
+        <div class="book-author">by Brené Brown</div>
+        <div class="book-description">Explores the power of vulnerability in building courage, strong connections, and wholehearted living.</div>
+        <a href="https://www.amazon.com/Daring-Greatly-Courage-Vulnerable-Transforms/dp/1592408419" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Atomic Habits</div>
+        <div class="book-author">by James Clear</div>
+        <div class="book-description">Teaches how small habits can compound into remarkable personal growth and transformation.</div>
+        <a href="https://www.amazon.com/Atomic-Habits-Proven-Build-Break/dp/0735211299" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Body Keeps the Score</div>
+        <div class="book-author">by Bessel van der Kolk</div>
+        <div class="book-description">Explains how trauma affects the body and mind, along with pathways for healing and recovery.</div>
+        <a href="https://www.amazon.com/Body-Keeps-Score-Healing-Trauma/dp/0143127748" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Meditation for Fidgety Skeptics</div>
+        <div class="book-author">by Dan Harris</div>
+        <div class="book-description">An approachable and humorous guide to meditation designed for restless and skeptical beginners.</div>
+        <a href="https://www.amazon.com/Meditation-Fidgety-Skeptics-Dispatches-Second/dp/0525534351" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <!-- Additional 30 books -->
+
+      <div class="book-card">
+        <div class="book-title">You Are Not Alone</div>
+        <div class="book-author">by Surviving Suicide Loss</div>
+        <div class="book-description">Offers comfort, hope, and practical strategies for those grieving suicide loss.</div>
+        <a href="https://www.amazon.com/You-Are-Not-Alone-Grieving/dp/0995810826" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Man’s Search for Meaning</div>
+        <div class="book-author">by Viktor E. Frankl</div>
+        <div class="book-description">A profound exploration of finding purpose and meaning amidst suffering and adversity.</div>
+        <a href="https://www.amazon.com/Mans-Search-Meaning-Viktor-Frankl/dp/0807014273" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Road Less Traveled</div>
+        <div class="book-author">by M. Scott Peck</div>
+        <div class="book-description">Integrates psychology and spirituality offering insights into personal growth and love.</div>
+        <a href="https://www.amazon.com/Road-Less-Traveled-Timeless-Classic/dp/0743243153" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Emotional Intelligence</div>
+        <div class="book-author">by Daniel Goleman</div>
+        <div class="book-description">Explores the science of emotional intelligence and its impact on life success and relationships.</div>
+        <a href="https://www.amazon.com/Emotional-Intelligence-Matter-More-Than/dp/055338371X" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Self-Compassion</div>
+        <div class="book-author">by Kristin Neff</div>
+        <div class="book-description">Guide to developing a kind and understanding relationship with yourself to boost mental health.</div>
+        <a href="https://www.amazon.com/Self-Compassion-Art-Embracing-Through-Difficulties/dp/0061733512" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Quiet</div>
+        <div class="book-author">by Susan Cain</div>
+        <div class="book-description">Explores the strengths and values of introverts in a world often valuing extroversion.</div>
+        <a href="https://www.amazon.com/Quiet-Power-Introverts-World-Important/dp/030735216X" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Mind Over Mood</div>
+        <div class="book-author">by Dennis Greenberger & Christine A. Padesky</div>
+        <div class="book-description">Workbook that helps readers identify and change negative thinking patterns using CBT principles.</div>
+        <a href="https://www.amazon.com/Mind-Over-Mood-Change-Second/dp/1462520421" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">When Things Fall Apart</div>
+        <div class="book-author">by Pema Chödrön</div>
+        <div class="book-description">Offers Buddhist wisdom for coping with life’s challenges, fear, and uncertainty.</div>
+        <a href="https://www.amazon.com/When-Things-Fall-Apart-Pema-Chodron/dp/1611803431" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Untethered Soul</div>
+        <div class="book-author">by Michael A. Singer</div>
+        <div class="book-description">Explores consciousness and how to free yourself from emotional limitations.</div>
+        <a href="https://www.amazon.com/Untethered-Soul-Journey-Beyond-Yourself/dp/1572245379" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">An Unquiet Mind</div>
+        <div class="book-author">by Kay Redfield Jamison</div>
+        <div class="book-description">Memoir of living with bipolar disorder, offering insight and hope.</div>
+        <a href="https://www.amazon.com/An-Unquiet-Mind-Memoir-Bipolar/dp/0679763309" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Four Agreements</div>
+        <div class="book-author">by Don Miguel Ruiz</div>
+        <div class="book-description">A guide to personal freedom with four powerful principles inspired by Toltec wisdom.</div>
+        <a href="https://www.amazon.com/Four-Agreements-Practical-Personal-Freedom/dp/1878424319" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Mindful Way Through Depression</div>
+        <div class="book-author">by Mark Williams, John Teasdale, Zindel Segal, Jon Kabat-Zinn</div>
+        <div class="book-description">Combines mindfulness meditation and cognitive therapy principles to combat depression.</div>
+        <a href="https://www.amazon.com/Mindful-Way-Through-Depression-Unhappiness/dp/1593851286" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Radical Candor</div>
+        <div class="book-author">by Kim Scott</div>
+        <div class="book-description">Building better relationships through honest yet empathetic communication.</div>
+        <a href="https://www.amazon.com/Radical-Candor-Kim-Scott/dp/1250103509" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">It’s OK That You’re Not OK</div>
+        <div class="book-author">by Megan Devine</div>
+        <div class="book-description">A compassionate guide on grief, healing, and the right to feel broken.</div>
+        <a href="https://www.amazon.com/Its-OK-Youre-Not/dp/1683640525" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Rewire Your Anxious Brain</div>
+        <div class="book-author">by Catherine M. Pittman and Elizabeth M. Karle</div>
+        <div class="book-description">Explains the neuroscience behind anxiety and practical ways to retrain your brain.</div>
+        <a href="https://www.amazon.com/Rewire-Your-Anxious-Brain-Understand/dp/1626252616" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Compassionate Mind</div>
+        <div class="book-author">by Paul Gilbert</div>
+        <div class="book-description">Develops self-compassion and kindness as tools for mental health recovery.</div>
+        <a href="https://www.amazon.com/Compassionate-Mind-Paul-Gilbert/dp/1609180213" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+      
+      <div class="book-card">
+        <div class="book-title">Hardwiring Happiness</div>
+        <div class="book-author">by Rick Hanson</div>
+        <div class="book-description">How to overcome negativity bias and cultivate lasting positivity in your brain.</div>
+        <a href="https://www.amazon.com/Hardwiring-Happiness-Brain-Survival-Positive/dp/0767928651" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">The Gifts of Imperfection</div>
+        <div class="book-author">by Brené Brown</div>
+        <div class="book-description">Embrace authenticity and let go of the need to be perfect.</div>
+        <a href="https://www.amazon.com/Gifts-Imperfection-Think-Supposed-Embrace/dp/159285849X" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+      <div class="book-card">
+        <div class="book-title">Unf*ck Your Brain</div>
+        <div class="book-author">by Faith G. Harper</div>
+        <div class="book-description">A blunt, funny guide to understanding mental health struggles and self-care.</div>
+        <a href="https://www.amazon.com/Unfhuck-Your-Brain-Science-Understanding/dp/178678439X" target="_blank" rel="noopener" class="book-link">Learn More →</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

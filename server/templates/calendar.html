@@ -1,0 +1,481 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="calendar-container">
+  <!-- Header Section -->
+  <div class="calendar-header">
+    <h1 class="calendar-title">
+      <span class="icon">🗓️</span>
+      Mood Calendar
+    </h1>
+    <p class="calendar-subtitle">Track your mental health journey over time</p>
+  </div>
+
+  <!-- Calendar Stats -->
+  <div class="calendar-stats">
+    <div class="stat-card">
+      <div class="stat-icon">📊</div>
+      <div class="stat-content">
+        <span class="stat-number">{{ mood_by_date|length }}</span>
+        <span class="stat-label">Check-ins</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">🔥</div>
+      <div class="stat-content">
+        <span class="stat-number">7</span>
+        <span class="stat-label">Day Streak</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-content">
+        <span class="stat-number">Improving</span>
+        <span class="stat-label">Trend</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Legend -->
+  <div class="calendar-legend">
+    <h3>Mood Scale</h3>
+    <div class="legend-items">
+      <div class="legend-item">
+        <div class="legend-color mood-addiction"></div>
+        <span>Addiction/Substance</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color mood-anxiety"></div>
+        <span>Anxiety Disorder</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color mood-depression"></div>
+        <span>Depression</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color mood-isolation"></div>
+        <span>Isolation Risk</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color mood-healthy"></div>
+        <span>Healthy</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-color mood-mixed"></div>
+        <span>Mixed Conditions</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendar Grid -->
+  <div class="calendar-wrapper">
+    <div class="calendar-grid">
+      {% for day in mood_by_date %}
+        <div class="calendar-cell {{ mood_by_date[day]|first|lower|replace(' ', '-')|replace('anxiety-disorder', 'anxiety')|replace('substance-dependence', 'addiction') }}" 
+             data-date="{{ day }}" 
+             data-conditions="{{ mood_by_date[day]|join(', ') }}">
+          <div class="cell-header">
+            <span class="date-number">{{ day.split('-')[-1] }}</span>
+            <span class="month-abbr">{{ day.split('-')[1] }}</span>
+          </div>
+          <div class="cell-body">
+            <div class="mood-indicator">
+              <span class="mood-emoji">
+                {% if 'Healthy' in mood_by_date[day] %}💚
+                {% elif 'Addiction' in mood_by_date[day] or 'Substance' in mood_by_date[day] %}🔴
+                {% elif 'Depression' in mood_by_date[day] %}💙
+                {% elif 'Anxiety' in mood_by_date[day] %}💛
+                {% elif 'Isolation' in mood_by_date[day] %}🟡
+                {% else %}🔵
+                {% endif %}
+              </span>
+            </div>
+            <div class="conditions-count">
+              {{ mood_by_date[day]|length }} condition{{ 's' if mood_by_date[day]|length != 1 else '' }}
+            </div>
+          </div>
+          <div class="cell-tooltip">
+            <strong>{{ day }}</strong><br>
+            {% for condition in mood_by_date[day] %}
+- {{ condition }}<br>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  {% if not mood_by_date %}
+    <div class="empty-calendar">
+      <div class="empty-icon">📅</div>
+      <h3>No check-ins yet</h3>
+      <p>Start tracking your mood to see your mental health journey</p>
+      <a href="{{ url_for('checkin.mood_form') }}" class="btn btn-primary">
+        <span class="btn-icon">🧪</span>
+        Take First Check-in
+      </a>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+/* Force Clean Light Theme inside Calendar */
+.calendar-container {
+  --card-bg: #ffffff;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --border-color: #e2e8f0;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 12px 32px rgba(0, 0, 0, 0.12);
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 120px);
+  color: #1e293b;
+}
+
+/* Header Section */
+.calendar-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.calendar-title {
+  font-size: 2.5rem;
+  color: #1e293b !important;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.calendar-title .icon {
+  font-size: 2.2rem;
+}
+
+.calendar-subtitle {
+  font-size: 1.1rem;
+  color: #475569 !important;
+  margin: 0;
+}
+
+/* Calendar Stats */
+.calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.calendar-container .stat-card {
+  background: #ffffff !important;
+  border-radius: 16px;
+  padding: 1.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.calendar-container .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+}
+
+.calendar-container .stat-icon {
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 12px;
+}
+
+.calendar-container .stat-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.calendar-container .stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e293b !important;
+  line-height: 1.1;
+}
+
+.calendar-container .stat-label {
+  font-size: 0.9rem;
+  color: #475569 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Calendar Legend */
+.calendar-legend {
+  background: #ffffff !important;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2.5rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.calendar-legend h3 {
+  margin: 0 0 1rem 0;
+  color: #1e293b !important;
+  font-size: 1.2rem;
+}
+
+.legend-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  border-radius: 8px;
+}
+
+.legend-item span {
+  color: #334155 !important;
+  font-weight: 500;
+}
+
+.legend-color {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.legend-color.mood-addiction { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+.legend-color.mood-anxiety { background: linear-gradient(135deg, #feca57, #ff9ff3); }
+.legend-color.mood-depression { background: linear-gradient(135deg, #48cae4, #0077b6); }
+.legend-color.mood-isolation { background: linear-gradient(135deg, #a8e6cf, #7fcdcd); }
+.legend-color.mood-healthy { background: linear-gradient(135deg, #56ccf2, #2f80ed); }
+.legend-color.mood-mixed { background: linear-gradient(135deg, #c471ed, #f64f59); }
+
+/* Calendar Wrapper */
+.calendar-wrapper {
+  background: #ffffff !important;
+  border-radius: 20px;
+  padding: 2rem;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+/* Calendar Grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Calendar Cells */
+.calendar-cell {
+  position: relative;
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: 2px solid #cbd5e1;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.calendar-cell:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+.calendar-cell.addiction {
+  background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+  border-color: #ff6b6b;
+}
+
+.calendar-cell.anxiety {
+  background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+  border-color: #feca57;
+}
+
+.calendar-cell.depression {
+  background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  border-color: #48cae4;
+}
+
+.calendar-cell.isolation {
+  background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+  border-color: #a8e6cf;
+}
+
+.calendar-cell.healthy {
+  background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+  border-color: #56ccf2;
+}
+
+.calendar-cell.low-self-esteem,
+.calendar-cell.mood-swings {
+  background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+  border-color: #c471ed;
+}
+
+/* Cell Header */
+.cell-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.date-number {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e293b !important;
+}
+
+.month-abbr {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Cell Body */
+.cell-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.mood-indicator {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.mood-emoji {
+  font-size: 1.5rem;
+}
+
+.conditions-count {
+  font-size: 0.85rem;
+  color: #1e293b !important;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 0.25rem 0.65rem;
+  border-radius: 12px;
+}
+
+/* Tooltip */
+.cell-tooltip {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100%);
+  background: rgba(15, 23, 42, 0.95);
+  color: #ffffff !important;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.cell-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: rgba(15, 23, 42, 0.95);
+}
+
+.calendar-cell:hover .cell-tooltip {
+  opacity: 1;
+}
+
+/* Empty State */
+.empty-calendar {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: #ffffff !important;
+  border-radius: 20px;
+  border: 2px dashed #cbd5e1;
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+}
+
+.empty-calendar h3 {
+  font-size: 1.5rem;
+  color: #1e293b !important;
+  margin: 0 0 1rem 0;
+}
+
+.empty-calendar p {
+  color: #475569 !important;
+  margin: 0 0 2rem 0;
+  font-size: 1.1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white !important;
+}
+
+@media (max-width: 768px) {
+  .calendar-container { padding: 1rem; }
+  .calendar-title { font-size: 2rem; }
+  .calendar-stats { grid-template-columns: 1fr; gap: 1rem; }
+  .calendar-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+  .calendar-cell { padding: 1rem; min-height: 120px; }
+  .legend-items { grid-template-columns: 1fr; }
+  .calendar-wrapper { padding: 1rem; }
+}
+</style>
+{% endblock %}

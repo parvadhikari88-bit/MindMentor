@@ -1,0 +1,258 @@
+{% extends "base.html" %}
+{% block title %}Mental Health Articles - MindMentor{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+  .articles-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 48px 16px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #1e293b;
+  }
+
+  .articles-container {
+    max-width: 900px;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.1);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  h2 {
+    font-weight: 900;
+    font-size: 2.8rem;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  p.description {
+    font-size: 1.1rem;
+    color: #64748b;
+    margin-bottom: 2rem;
+    font-weight: 500;
+  }
+
+  a.back-link {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+    color: #667eea;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.25s ease;
+  }
+
+  a.back-link:hover {
+    color: #10b981;
+    text-decoration: underline;
+  }
+
+  .articles-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .article-card {
+    background: #f8fafc;
+    border-radius: 16px;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 4px 18px rgba(102, 126, 234, 0.07);
+    padding: 1.7rem 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .article-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 36px rgba(102, 126, 234, 0.18);
+  }
+
+  .article-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #334155;
+    margin-bottom: 0.4rem;
+  }
+
+  .article-link {
+    color: #3b82f6;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin-top: auto;
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 0.35rem;
+    transition: gap 0.3s ease;
+  }
+
+  .article-link:hover {
+    gap: 0.75rem;
+    text-decoration: underline;
+  }
+
+  /* Responsive */
+  @media (max-width: 650px) {
+    .articles-container {
+      padding: 2rem 1.25rem;
+      border-radius: 20px;
+    }
+
+    h2 {
+      font-size: 2.1rem;
+    }
+
+    .article-card {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .article-title {
+      font-size: 1.15rem;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="articles-page">
+  <div class="articles-container">
+    <h2>📄 Mental Health Articles</h2>
+    <p class="description">
+      Explore trusted, easy-to-understand articles that help you understand, manage, and improve your mental well-being.
+    </p>
+    <a href="/help" class="back-link">← Back to Help Home</a>
+    <div class="articles-list">
+      <div class="article-card">
+        <div class="article-title">Understanding Anxiety and Panic Attacks</div>
+        <a href="https://www.nimh.nih.gov/health/publications/anxiety-disorders" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Managing Stress: Tips and Techniques</div>
+        <a href="https://www.apa.org/topics/stress/manage" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">What Is Depression?</div>
+        <a href="https://www.helpguide.org/articles/depression/depression-symptoms-and-warning-signs.htm" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Practicing Mindfulness for Mental Health</div>
+        <a href="https://www.mindful.org/what-is-mindfulness/" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Building Resilience: How to Bounce Back from Adversity</div>
+        <a href="https://www.psychologytoday.com/us/basics/resilience" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">The Science of Self-Care and Why It Matters</div>
+        <a href="https://www.verywellmind.com/self-care-strategies-overall-stress-management-3144722" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Understanding Burnout and How to Recover</div>
+        <a href="https://www.mayoclinic.org/healthy-lifestyle/adult-health/in-depth/burnout/art-20046642" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">How Sleep Affects Your Mental Health</div>
+        <a href="https://www.sleepfoundation.org/how-sleep-works/why-do-we-need-sleep" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Cognitive Behavioral Therapy (CBT) Basics</div>
+        <a href="https://www.nhs.uk/mental-health/talking-therapies-medicine-treatments/talking-therapies-and-counselling/cognitive-behavioural-therapy-cbt/" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">The Role of Nutrition in Mental Health</div>
+        <a href="https://www.psychologytoday.com/us/blog/brain-food/201807/food-and-mood-nutritional-psychiatry" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Social Connection and Loneliness: Effects on Mental Health</div>
+        <a href="https://www.cdc.gov/aging/publications/features/lonely-older-adults.html" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Understanding PTSD and Trauma Recovery</div>
+        <a href="https://www.ptsd.va.gov/understand/what/index.asp" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">How Exercise Improves Your Mental Health</div>
+        <a href="https://www.healthline.com/health/mental-health/exercise-for-depression" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Managing Social Anxiety: Tips and Resources</div>
+        <a href="https://adaa.org/understanding-anxiety/social-anxiety-disorder" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Dealing With Negative Thoughts</div>
+        <a href="https://www.psychologytools.com/resource/dealing-with-negative-thoughts/" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Mindfulness Meditation for Beginners</div>
+        <a href="https://www.headspace.com/meditation/mindfulness" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Understanding Bipolar Disorder</div>
+        <a href="https://www.nami.org/About-Mental-Illness/Mental-Health-Conditions/Bipolar-Disorder" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Supporting a Loved One With Mental Illness</div>
+        <a href="https://www.mentalhealth.gov/basics/family-friends" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">How to Overcome Perfectionism</div>
+        <a href="https://psychcentral.com/lib/how-to-overcome-perfectionism/" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+      <div class="article-card">
+        <div class="article-title">Gratitude Practice and Mental Health</div>
+        <a href="https://greatergood.berkeley.edu/article/item/how_gratitude_changes_you_and_your_brain" target="_blank" rel="noopener" class="article-link">
+          Read More →
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% block title %}Helping Section - MindMentor{% endblock %}
+
+{% block head %}
+{{ super() }}
+<style>
+.helping-section {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px 0 32px 0;
+}
+
+.helping-container {
+    max-width: 650px;
+    width: 100%;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.93);
+    border-radius: 32px;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.10), 0 4px 24px rgba(139, 92, 246, 0.12);
+    padding: 3.5rem 2.5rem 2.5rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    z-index: 10;
+}
+
+.helping-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+}
+
+.helping-icon {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #10b981, #667eea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.helping-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #667eea 10%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.helping-desc {
+    color: #64748b;
+    font-size: 1.22rem;
+    margin-bottom: 2.5rem;
+    font-weight: 500;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+    margin-top: 1.2rem;
+}
+
+.resource-card {
+    display: flex;
+    align-items: center;
+    gap: 1.3rem;
+    background: linear-gradient(120deg, #dbeafe 90%, #ede9fe 100%);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    border: 1.5px solid #e0e7ff;
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.10);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+    color: #1e293b;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.resource-card:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.12), 0 4px 18px rgba(139, 92, 246, 0.16);
+    background: linear-gradient(135deg, #e0e7ff 60%, #c7d2fe 100%);
+}
+
+.resource-icon {
+    font-size: 2.2rem;
+    color: #667eea;
+    background: white;
+    border-radius: 12px;
+    padding: 0.6rem;
+    box-shadow: 0 4px 12px rgba(102,126,234,0.09);
+}
+
+.resource-info {
+    flex: 1 1 0;
+}
+
+.resource-title {
+    font-size: 1.18rem;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+
+.resource-description {
+    font-size: 0.98rem;
+    color: #64748b;
+    opacity: 0.93;
+}
+
+/* Glass effect with floating elements */
+.helping-container::before,
+.helping-container::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(18px);
+    opacity: 0.17;
+    pointer-events: none;
+}
+.helping-container::before {
+    top: -40px; left: -50px;
+    width: 180px; height: 180px;
+    background: linear-gradient(135deg, #667eea 0%, #10b981 100%);
+}
+.helping-container::after {
+    bottom: -60px; right: -60px;
+    width: 130px; height: 130px;
+    background: linear-gradient(135deg, #764ba2 0%, #f59e0b 100%);
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+    .helping-container { padding: 2rem 1rem 2rem 1rem; }
+    .helping-title { font-size: 1.35rem; }
+    .helping-header { gap: 0.6rem; }
+    .resource-card { padding: 1rem; }
+    .helping-section { padding: 32px 0; }
+}
+
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="helping-section">
+  <div class="helping-container fade-in-up">
+    <div class="helping-header">
+      <div class="helping-icon">🆘</div>
+      <h2 class="helping-title">Helping Section</h2>
+    </div>
+    <p class="helping-desc">
+      Find <b>evidence-based resources</b>, practical guides, and trustworthy support tools curated for your well-being.<br>Choose a path below to begin getting help, learning, or connecting to care.
+    </p>
+    <div class="resources-grid">
+      <a href="/help/articles" class="resource-card">
+        <span class="resource-icon">📄</span>
+        <div class="resource-info">
+          <div class="resource-title">Mental Health Articles</div>
+          <div class="resource-description">Expert-written guides on stress, anxiety, self-care, depression, and more. Science-backed & relatable.</div>
+        </div>
+      </a>
+      <a href="/help/books" class="resource-card">
+        <span class="resource-icon">📚</span>
+        <div class="resource-info">
+          <div class="resource-title">Recommended Books</div>
+          <div class="resource-description">Handpicked reads for growth, healing, resilience, and insight. From therapy classics to personal stories.</div>
+        </div>
+      </a>
+      <a href="/help/helplines" class="resource-card">
+        <span class="resource-icon">☎️</span>
+        <div class="resource-info">
+          <div class="resource-title">Emergency Helplines</div>
+          <div class="resource-description">Call, text, or chat—connect instantly to trained professionals and vetted crisis resources, 24/7.</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}
